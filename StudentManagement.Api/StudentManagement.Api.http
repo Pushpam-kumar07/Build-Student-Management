@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:5142
+
+### List students
+GET {{baseUrl}}/api/students
+
+### Create a student
+# @name createStudent
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Avery",
+  "lastName": "Nguyen",
+  "email": "avery.nguyen@example.edu",
+  "dateOfBirth": "2005-04-12",
+  "course": "Computer Science"
+}
+
+### Get the created student
+GET {{baseUrl}}/api/students/{{createStudent.response.body.$.id}}
